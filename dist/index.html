@@ -6,7 +6,7 @@
 <meta name="description" content="카페 판매자를 앱으로 연결한 운영 개선 사례. 신청 절차 개선부터 연동 회원의 상품 등록 확대까지.">
 <meta property="og:title" content="중고나라 카페–앱 연동 | 하윤택의 운영 포트폴리오"><meta property="og:description" content="카페 판매자의 연동 신청을 앱으로 옮기고, 연동 회원의 일평균 상품 등록이 약 5,500건에서 10,400건으로 늘기까지의 과정">
 <meta property="og:image" content="https://joongna-cafe-app-integration.yuntaek-ha.workers.dev/share.png?v=portfolio1"><meta property="og:image:alt" content="중고나라  /  카페–앱 연동 · 일평균 상품 등록 89% 증가"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg?v=portfolio1"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=2"><script defer src="app.js?v=portfolio3"></script></head>
+<link rel="icon" href="icon.svg?v=portfolio1"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=2"><script defer src="app.js?v=career1"></script></head>
 <body id="top" data-case="cafe">
 <header class="portfolio-header">
 <div class="wrap sitebar">
@@ -43,8 +43,8 @@
 <p>연동을 확대하려면 두 가지를 해결해야 했습니다. 신청이 늘 때마다 담당자가 명단을 정리해야 했고, 연동한 판매자가 앱에서 계속 상품을 올릴 이유도 필요했습니다.</p></div></div>
 <dl class="contribution" id="contribution" aria-label="담당 업무와 성과 범위">
 <div><dt><span>발견한 문제</span>신청이 늘수록 쌓이는 업무</dt><dd>구글폼으로 사업자번호·사업자명·가게명을 받았습니다. 운영자가 명단을 만들어 개발팀에 보내야 신청한 판매자의 상품이 앱에 노출됐습니다.</dd></div>
-<div><dt><span>내가 맡은 일</span>회원 확인과 중복 검수</dt><dd>SQL로 신청 정보와 일치하는 회원 ID를 찾고 시트 수식으로 중복 신청을 걸렀습니다. 명단을 전달할 때마다 반복되는 작업을 정리했습니다.</dd></div>
-<div><dt><span>협업과 의사결정</span>앱에서 직접 신청</dt><dd>개발팀과 신청 항목과 처리 절차를 정리해 판매자가 앱에서 직접 신청할 수 있게 했습니다. 이후에는 연동 회원의 활동을 분석하고 등록 보상을 다시 설계했습니다.</dd></div>
+<div><dt><span>내가 맡은 일</span>회원 확인과 중복 검수</dt><dd>신청 정보와 일치하는 회원 ID를 SQL로 조회했습니다. Google Sheets 수식으로 중복을 걸러 명단을 만들고 개발팀에 넘겼습니다. 신청이 쌓일 때마다 이 과정을 반복했습니다.</dd></div>
+<div><dt><span>협업과 의사결정</span>판매자가 앱에서 직접 신청</dt><dd>개발팀과 함께 앱에서 연동을 신청할 때 필요한 정보와 처리 순서를 정리했습니다. 앱에서 바로 신청할 수 있게 되면서 ID 조회부터 명단 전달까지 수기 업무가 사라졌습니다.</dd></div>
 <div><dt><span>성과 집계 기준</span>연동 회원의 상품 등록</dt><dd>고정 보상 기간과 목표 달성형 보상 기간에 연동 회원 전체가 등록한 상품의 하루 평균을 비교했습니다. 연동 회원 수의 변화도 포함된 수치입니다.</dd></div>
 </dl>
 </section>
@@ -81,22 +81,22 @@
 <aside>신규 가입과 기존 회원의 연동은 서로 다른 행동입니다. 예산 검토용 단순 비교로, 운영비와 개발비는 제외했습니다.</aside></div></section>
 <div class="tint"><section id="event" class="wrap">
 <small>상품 등록 이벤트 개선</small><h2>포인트만 노린 등록을 줄이기 위해<br>보상 기준을 바꿨습니다</h2>
-<p class="lead">처음에는 상품을 올리면 누구에게나 건당 500포인트를 줬습니다. 기대만큼 참여가 늘지 않았고 포인트만 노린 등록도 생겼습니다. 참여 의사가 있는 판매자를 먼저 모집하고, 구매자가 상품을 판단할 수 있도록 이미지와 제목 기준을 정했습니다. 목표를 더 많이 달성할수록 보상도 커지게 했습니다.</p>
+<p class="lead">상품을 올릴 때마다 500포인트를 주면 더 많은 판매자가 참여할 거라 예상했습니다. 사전 신청 없이 일괄 지급해 보니 참여가 기대만큼 늘지 않았고, 포인트만 노린 등록도 생겼습니다. 그래서 <strong>참여 대상과 보상을 받을 수 있는 상품의 기준</strong>부터 다시 정했습니다.</p>
 <div class="policy">
 <div><small>초기 방식</small><h3>상품을 올릴 때마다 지급</h3><div class="amount"><b>500</b> 포인트 고정</div>
 <ul><li>사전 신청 없이 등록한 회원도 지급 대상</li><li>상품 한 건당 네이버페이 500포인트 지급</li></ul></div>
 <div><small>개선 방식</small><h3>참여를 신청하고 목표를 달성하면 지급</h3>
 <div class="tiers" aria-label="100, 300, 600포인트 단계별 보상"><b>100</b><b>300</b><b>600</b><span>포인트</span></div>
-<ul><li>이벤트를 신청한 판매자만 참여</li><li>이미지 등록 조건과 제목의 최소 글자 수 적용</li><li>등록 목표에 따라 네이버페이 포인트 차등 지급</li></ul></div>
+<ul><li>이벤트를 신청한 판매자만 참여</li><li>상품 이미지 필수, 제목은 최소 글자 수 충족</li><li>등록 목표에 따라 네이버페이 포인트 차등 지급</li></ul></div>
 </div>
-<div class="trade"><div><small>후속 이벤트</small><h3>등록 다음에는 실제 거래를 유도했습니다</h3><p>상품 수가 늘어난 뒤에는 실제로 거래가 이뤄지는지 살폈습니다. 판매하거나 구매한 회원에게 네이버페이 5,000원을 지급하는 행사로 확대했습니다.</p></div><div><span>판매·구매 시 네이버페이 보상</span><b>5,000원</b></div></div>
+<div class="trade"><div><small>후속 이벤트</small><h3>등록 다음에는 실제 거래를 유도했습니다</h3><p>등록 건수만으로는 구매자가 원하는 상품이 늘었는지 알기 어려웠습니다. 다음 행사에서는 보상 기준을 실제 거래로 옮겨 판매하거나 구매한 회원에게 네이버페이 5,000원을 지급했습니다.</p></div><div><span>판매·구매 시 네이버페이 보상</span><b>5,000원</b></div></div>
 </section></div>
 <section id="result" class="wrap">
 <div class="split"><div><small>프로젝트 성과</small><h2>연동 회원이 올린 상품이<br>하루 1만 건을 넘었습니다</h2><p>등록 보상을 바꾼 이후 연동 회원의 일평균 상품 등록이 약 4,900건 늘었습니다. 이어서 판매·구매 활성화 정책을 운영하는 동안에도 일평균 1만 건 이상을 유지했습니다.</p>
 <aside>연동 회원 전체의 등록 건수입니다. 연동 회원 수 변화도 영향을 줄 수 있어 회원 한 명당 등록 증가율과는 구분했습니다.</aside></div>
 <div class="chart"><h3>연동 회원의 일평균 상품 등록</h3><div class="row">건당 고정 보상<b>약 5,500건</b></div><div class="bar"></div><div class="row">목표 달성형 보상<strong>10,400건</strong></div><div class="bar green"></div>
 <p>2022년 10월 기준 앱 누적 등록 상품의 <strong>약 60%</strong>를 연동 회원이 올렸습니다.</p></div></div>
-<div class="activity split"><div><small>회원 행동 분석</small><h2>앱에서 실제로<br>사고팔았을까요?</h2><p>연동 회원이 유입되기 전까지의 전체 기간을 기준으로 앱 회원의 활동을 집계했습니다. 유입 이후 특히 <strong>판매와 구매가 활발해진 점</strong>에 주목했습니다.</p><p>카페에서 이미 거래에 익숙했던 회원의 특성이 영향을 줬을 가능성도 있습니다.</p></div>
+<div class="activity split"><div><small>회원 행동 분석</small><h2>앱에서 실제로<br>사고팔았을까요?</h2><p>연동 회원이 유입되기 전까지의 전체 기간을 기준으로 앱 회원의 활동을 집계했습니다. 연동 회원이 들어온 뒤 로그인부터 거래까지 다섯 가지 활동을 살펴보니 특히 <strong>판매와 구매가 활발해졌습니다.</strong></p><p>카페에서 이미 거래에 익숙했던 회원의 특성이 영향을 줬을 가능성도 있습니다.</p></div>
 <div><h3>활동을 확인한 다섯 가지 지표</h3><dl class="signals"><div><dt>로그인</dt><dd>회원이 실제로 앱에 접속했는가</dd></div><div><dt>상품 등록</dt><dd>판매할 상품을 올렸는가</dd></div><div><dt>채팅 수</dt><dd>거래를 위한 대화가 오갔는가</dd></div><div><dt>판매·구매</dt><dd>실제로 물건을 사고팔았는가</dd></div><div><dt>이벤트 참여</dt><dd>운영한 행사에 반응했는가</dd></div></dl></div></div>
 <div class="company"><div><small>2022년 서비스 전체 성과</small><h3>앱 성장에 기여한 연동 프로젝트</h3><p>카페 판매자의 참여를 늘려 앱의 회원과 상품 기반을 넓혔습니다.</p></div><div><b>1.6배</b>앱 회원 수</div><div><b>2배</b>앱 상품 등록 수</div><aside>전년 대비 앱 전체 수치</aside></div>
 </section>
