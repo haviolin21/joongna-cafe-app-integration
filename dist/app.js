@@ -12,7 +12,7 @@ const nav=all('nav a').map(link=>({link,section:document.querySelector(link.hash
 function scrollProgress(){
   const total=Math.max(1,document.documentElement.scrollHeight-innerHeight)
   $('read').style.transform='scaleX('+Math.min(1,scrollY/total)+')'
-  const current=nav.filter(item=>item.section.getBoundingClientRect().top<innerHeight*.36).pop()
+  const current=scrollY>=total-3?nav.at(-1):nav.filter(item=>item.section.getBoundingClientRect().top<innerHeight*.36).pop()
   nav.forEach(item=>item===current?item.link.setAttribute('aria-current','location'):item.link.removeAttribute('aria-current'))
 }
 window.addEventListener('scroll',scrollProgress,{passive:true})
@@ -191,7 +191,7 @@ const deck=[
   ['story','프로젝트 배경','카페 판매자가 앱에서도 거래하려면?','회원 약 1,900만 명이 있는 카페에서 일부 판매자만 수기로 연동을 신청해 앱에 상품을 노출했습니다. 더 많은 판매자가 참여할 수 있도록 신청 절차를 바꿨습니다.','2022년 3월 – 12월','중고나라 결제제휴사업팀 · 하윤택'],
   ['demo','수기 운영','신청 한 건이 명단에 오르기까지','구글폼으로 사업자번호와 사업자명, 가게명을 받아 시트에 정리했습니다. SQL로 회원 ID를 찾고 시트 수식으로 중복을 걸러 개발팀에 전달했습니다.','구글폼 · 시트 · SQL','개발에 앞서 연동 수요와 반복 업무 확인'],
   ['demo','신청 절차 개선','개발팀과 앱 직접 신청 기능을 만들었습니다','판매자가 앱에서 직접 신청하면서 운영자가 일일이 ID를 추출하고 중복을 검수해 명단을 보내는 과정이 사라졌습니다.','앱에서 직접 신청','별도 신청서 접수와 수기 명단 전달 해소'],
-  ['cost','회원 유입','카페에서 거래하던 회원에게 참여를 제안했습니다','광고로 신규 회원을 확보하는 비용은 한 명당 5,000원 이상이었습니다. 카페 회원에게는 약 4,000원짜리 커피 쿠폰으로 연동 참여를 유도했습니다.','일 최대 900명 연동','기존 일평균 약 70명 · 일 최고치와 구분'],
+  ['cost','회원 유입','카페에서 거래하던 회원에게 참여를 제안했습니다','광고로 신규 회원을 확보하는 비용은 한 명당 5,000원 이상이었습니다. 카페 회원에게는 약 4,000원짜리 커피 쿠폰으로 연동 참여를 유도했습니다.','일 최대 900명 연동','참여가 가장 많았던 하루의 신규 연동 회원 수입니다.'],
   ['event','보상 정책','상품을 올릴 때마다 지급하던 방식을 바꿨습니다','건당 500포인트를 일괄 지급하자 보상을 노린 등록이 발생했습니다. 사전 신청과 이미지·제목 기준을 도입하고 등록 목표에 따라 보상을 나눴습니다.','100 · 300 · 600포인트','참여 신청자에게 목표별 차등 지급'],
   ['result','상품 공급','연동 회원이 하루에 올린 상품이 1만 건을 넘었습니다','연동 회원 전체의 일평균 상품 등록이 약 5,500건에서 10,400건으로 늘었습니다. 판매·구매 활성화 정책 운영 중에도 1만 건 이상을 유지했습니다.','약 89% 증가','연동 회원의 일평균 상품 등록 수 기준'],
   ['result','회원 행동 분석','판매와 구매가 이어지는지 확인했습니다','유입 전 전체 기간의 앱 회원 활동을 집계하고 이후의 로그인, 상품 등록, 채팅, 판매·구매, 이벤트 참여를 살폈습니다. 특히 판매와 구매가 활발해졌습니다.','판매·구매 시 5,000원','실제 거래를 유도한 후속 네이버페이 보상'],
@@ -277,3 +277,40 @@ slides.onkeydown=e=>{
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&slides.open)pause()})
 scrollProgress()
+
+// Keep the section list accessible on small screens, including in landscape.
+;(() => {
+  const menu = document.getElementById('menu')
+  const chapters = document.getElementById('chapters')
+  const toggle = open => {
+    chapters.classList.toggle('open',open)
+    menu.setAttribute('aria-expanded',String(open))
+    menu.textContent = open ? '닫기' : '목차'
+  }
+  menu.addEventListener('click',()=>toggle(!chapters.classList.contains('open')))
+  document.addEventListener('click',event=>{
+    if(chapters.classList.contains('open') && !menu.contains(event.target)) toggle(false)
+  })
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && chapters.classList.contains('open')){
+      toggle(false)
+      menu.focus()
+    }
+  })
+})()
+
+;(() => {
+  const chapters = document.getElementById('chapters')
+  const control = document.getElementById('menu')
+  control.addEventListener('click',()=>{
+    if(chapters.classList.contains('open')) chapters.querySelector('a').focus({preventScroll:true})
+  })
+  document.addEventListener('focusin',e=>{
+    if(!e.target.closest('#projects')) document.getElementById('projects').open=false
+    if(e.target!==control && !chapters.contains(e.target) && chapters.classList.contains('open')){
+      chapters.classList.remove('open')
+      control.setAttribute('aria-expanded','false')
+      control.textContent='목차'
+    }
+  })
+})()
