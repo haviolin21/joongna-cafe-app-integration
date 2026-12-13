@@ -288,3 +288,26 @@ h2{text-wrap:balance}
   .comparison>div:first-of-type b{font-weight:570;line-height:1.95;padding-left:15px;position:relative}
   .comparison>div:first-of-type b:before{content:'';width:5px;height:5px;background:#a79283;border-radius:50%;position:absolute;left:0;top:12px}
 }
+
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:38px 0 0}
+.outcomes a{border-top:1px solid var(--line);padding:18px 0 0;color:#425468;line-height:1.62}
+.outcomes b{display:block;color:var(--accent);font-size:17px;margin-bottom:6px}
+.outcomes b{text-decoration:underline;text-decoration-color:#ad410071;text-underline-offset:4px}
+.outcomes a:hover b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+ .outcomes{grid-template-columns:1fr;margin-top:25px;gap:16px}
+ .outcomes a{padding:12px 0 0;font-size:15px}
+ .outcomes b{margin-bottom:3px;font-size:16px}
+}
+
+.calc h3{margin:7px 0 12px}
+.calc p{font-size:16px}
+#budget{margin-top:20px;border-top:1px solid var(--line)}
+#budget summary{display:flex;justify-content:space-between;align-items:center;color:var(--accent);padding-top:16px}
+#budget summary+.row{font-size:14px;color:#526072;margin-top:16px}
+#budget .field{gap:8px}
+#budget .entry{flex:1;min-width:0}
+#budget .diff{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+#budget .diff b{color:var(--accent)}
+#estimate .row{margin:9px 0 0;font-size:15px;flex-wrap:wrap;gap:3px 10px}
+@media(max-width:420px){#budget .tabs button{padding-inline:3px;font-size:13px}#budget .diff{font-size:16px}}

@@ -159,41 +159,47 @@ let calcMode='people'
 const goals={people:1000,budget:500}
 function calc(){
   const people=calcMode==='people'
-  const [n,a,g]=['goal','ad','gift'].map(id=>$(id).valueAsNumber)
-  const error=(message)=>{$('estimate').textContent=message}
-  if(!Number.isInteger(n)||n<1||n>10000)return error(people?'목표 인원을 1~10,000명으로 입력하세요.':'예산을 1~10,000만 원으로 입력하세요.')
+  const n=$('goal').valueAsNumber,g=$('gift').valueAsNumber
+  const estimate=$('estimate')
+  if(!Number.isInteger(n)||n<1||n>10000){
+    estimate.textContent=people?'목표 인원을 1~10,000명으로 입력하세요.':'예산을 1~10,000만 원으로 입력하세요.'
+    return
+  }
   goals[calcMode]=n
   $('slider').value=n
   $('slider').setAttribute('aria-valuetext',n.toLocaleString('ko-KR')+$('unit').textContent)
-  if([a,g].some(v=>!Number.isInteger(v)||v<1||v>1000000))return error('각 단가를 1~1,000,000원 사이의 정수로 입력하세요.')
-  const ad=people?n*a:Math.floor(n*10000/a)
-  const gift=people?n*g:Math.floor(n*10000/g)
-  const show=x=>people?money(x):x.toLocaleString('ko-KR')+'명'
-  const diff=people?ad-gift:gift-ad
-  const msg=diff===0?(people?'예상 비용이 같습니다':'예상 인원이 같습니다'):(diff>0?'쿠폰 기준 ':'광고 기준 ')+show(Math.abs(diff))+(people?' 적음':' 많음')
-  $('estimate').innerHTML='<div class="row">외부 광고'+(people?' 비용':' 신규 회원')+'<b>'+show(ad)+'</b></div><div class="row">연동 쿠폰'+(people?' 비용':' 참여 회원')+'<b>'+show(gift)+'</b></div><div class="diff">'+msg+'</div>'
+  if(!Number.isInteger(g)||g<1||g>1000000){
+    estimate.textContent='쿠폰 비용을 1~1,000,000원 사이의 정수로 입력하세요.'
+    return
+  }
+  const seats=people?n:Math.floor(n*10000/g)
+  const cost=seats*g
+  const number=seats.toLocaleString('ko-KR')
+  const headline=people?'필요 예산<b>'+money(cost)+'</b>':'최대 지급 인원<b>'+number+'명</b>'
+  const detail=people?number+'명 × '+money(g):'쿠폰 구매비 '+money(cost)+' · 잔액 '+money(n*10000-cost)
+  estimate.innerHTML='<div class="diff">'+headline+'</div><div class="row">'+detail+'</div>'
 }
 function setCalc(m){
   calcMode=m
   pressed('[data-calc]','calc',m)
   $('goal').value=goals[m]
-  $('goalName').textContent=m==='people'?'목표 인원':'비교 예산'
+  $('goalName').textContent=m==='people'?'목표 인원':'보유 예산'
   $('unit').textContent=m==='people'?'명':'만 원'
   calc()
 }
 $('slider').oninput=()=>{$('goal').value=$('slider').value;calc()}
-for(const id of ['goal','ad','gift'])$(id).oninput=calc
+for(const id of ['goal','gift'])$(id).oninput=calc
 all('[data-calc]').forEach(b=>b.onclick=()=>setCalc(b.dataset.calc))
-$('restore').onclick=()=>{goals.people=1000;goals.budget=500;$('ad').value=5000;$('gift').value=4000;setCalc('people')}
+$('restore').onclick=()=>{goals.people=1000;goals.budget=500;$('gift').value=4000;setCalc('people')}
 calc()
 
 const deck=[
   ['story','프로젝트 배경','카페 판매자가 앱에서도 거래하려면?','회원 약 1,900만 명이 있는 카페에서 일부 판매자만 수기로 연동을 신청해 앱에 상품을 노출했습니다. 더 많은 판매자가 참여할 수 있도록 신청 절차를 바꿨습니다.','2022년 3월 – 12월','중고나라 결제제휴사업팀 · 하윤택'],
   ['demo','수기 운영','신청 한 건이 명단에 오르기까지','구글폼으로 사업자번호와 사업자명, 가게명을 받았습니다. SQL로 회원 ID를 찾고 Google Sheets 수식으로 중복을 걸러 개발팀에 전달했습니다.','구글폼 · 시트 · SQL','개발에 앞서 연동 수요와 반복 업무 확인'],
   ['demo','신청 절차 개선','개발팀과 앱 직접 신청 기능을 만들었습니다','판매자가 앱에서 직접 신청하면서 운영자가 일일이 ID를 추출하고 중복을 검수해 명단을 보내는 과정이 사라졌습니다.','앱에서 직접 신청','별도 신청서 접수와 수기 명단 전달 해소'],
-  ['cost','회원 유입','카페에서 거래하던 회원에게 참여를 제안했습니다','광고로 신규 회원을 확보하는 비용은 한 명당 5,000원 이상이었습니다. 카페 회원에게는 약 4,000원짜리 커피 쿠폰으로 연동 참여를 유도했습니다.','일 최대 900명 연동','참여가 가장 많았던 하루의 신규 연동 회원 수입니다.'],
-  ['event','보상 정책','상품을 올릴 때마다 지급하던 방식을 바꿨습니다','건당 500포인트를 지급해도 참여가 기대만큼 늘지 않았고 보상만 노린 등록이 생겼습니다. 신청자 중 이미지와 제목 조건을 지킨 판매자에게 등록 목표별로 보상했습니다.','100 · 300 · 600포인트','참여 신청자에게 목표별 차등 지급'],
-  ['result','상품 공급','연동 회원이 하루에 올린 상품이 1만 건을 넘었습니다','연동 회원 전체의 일평균 상품 등록이 약 5,500건에서 10,400건으로 늘었습니다. 판매·구매 활성화 정책 운영 중에도 1만 건 이상을 유지했습니다.','약 89% 증가','연동 회원의 일평균 상품 등록 수 기준'],
+  ['cost','회원 유입','카페에서 거래하던 회원에게 참여를 제안했습니다','기존 카페 회원이 앱에서도 거래할 수 있도록 연동에 참여한 회원에게 1인당 약 4,000원의 커피 쿠폰을 지급했습니다.','일 최대 900명 연동','참여가 가장 많았던 하루의 신규 연동 회원 수입니다.'],
+  ['event','보상 정책','등록만 하면 받는 보상에 허점이 있었습니다','건당 500포인트를 지급해도 참여가 기대만큼 늘지 않았고 보상만 노린 등록이 생겼습니다. 신청자 중 이미지와 제목 조건을 지킨 판매자에게 등록 목표별로 보상했습니다.','100 · 300 · 600포인트','참여 신청자에게 목표별 차등 지급'],
+  ['result','상품 공급','연동 회원이 하루에 올린 상품이 1만 건을 넘었습니다','연동 회원 전체의 일평균 상품 등록이 약 5,500건에서 10,400건으로 늘었습니다. 판매·구매 활성화 정책 운영 중에도 1만 건 이상을 유지했습니다.','약 89% 증가','고정 보상 기간과 목표 달성형 보상 기간 비교 · 연동 회원 수 변화 포함'],
   ['result','회원 행동 분석','판매와 구매가 이어지는지 확인했습니다','유입 전 전체 기간의 앱 회원 활동을 집계하고 이후의 로그인, 상품 등록, 채팅, 판매·구매, 이벤트 참여를 살폈습니다. 특히 판매와 구매가 활발해졌습니다.','판매·구매 시 5,000원','실제 거래를 유도한 후속 네이버페이 보상'],
   ['review','회고','크롤링 상품은 앱 채팅에서 거래가 끊겼습니다','카페와 앱을 양방향으로 연동한 상품은 채팅에 문제가 없었습니다. 카페에서 앱으로 크롤링한 상품은 판매자가 앱 채팅을 인지하지 못해 자동 댓글 도입 전 앱 거래가 0건이었습니다. 2023년 페이 프로젝트에서 이 문제를 해결했습니다.','앱 회원 1.6배 · 상품 등록 2배','2022년 앱 전체의 전년 대비 성장에 기여']
 ]
@@ -314,3 +320,31 @@ scrollProgress()
     }
   })
 })()
+
+// Keep shared links aligned while web fonts and interactive panels settle.
+if (location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  const target = document.getElementById(location.hash.slice(1))
+  if (target) {
+    const pending = new AbortController()
+    const root = document.documentElement
+    root.classList.add('opening-anchor')
+    function align() {
+      if (!pending.signal.aborted) target.scrollIntoView({block:'start',behavior:'instant'})
+    }
+    const layout = new ResizeObserver(align)
+    function finish() {
+      pending.abort()
+      layout.disconnect()
+      root.classList.remove('opening-anchor')
+    }
+    for (const event of ['pointerdown','wheel','keydown','touchstart','hashchange']) {
+      window.addEventListener(event,finish,{once:true,passive:true,signal:pending.signal})
+    }
+    layout.observe(document.body)
+    window.addEventListener('load',async () => {
+      await document.fonts.ready
+      requestAnimationFrame(align)
+      setTimeout(() => { align(); finish() },350)
+    },{once:true,signal:pending.signal})
+  }
+}
