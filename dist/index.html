@@ -6,14 +6,14 @@
 <meta name="description" content="카페 판매자를 앱으로 연결한 운영 개선 사례. 신청 절차 개선부터 연동 회원의 상품 등록 확대까지.">
 <meta property="og:title" content="중고나라 카페–앱 연동 | 하윤택의 운영 포트폴리오"><meta property="og:description" content="카페 판매자의 연동 신청을 앱으로 옮기고, 연동 회원의 일평균 상품 등록이 약 5,500건에서 10,400건으로 늘기까지의 과정">
 <meta property="og:image" content="https://joongna-cafe-app-integration.yuntaek-ha.workers.dev/share.png?v=portfolio1"><meta property="og:image:alt" content="중고나라  /  카페–앱 연동 · 일평균 상품 등록 89% 증가"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg?v=portfolio1"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=2"><script defer src="app.js?v=portfolio2"></script></head>
+<link rel="icon" href="icon.svg?v=portfolio1"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=2"><script defer src="app.js?v=portfolio3"></script></head>
 <body id="top" data-case="cafe">
 <header class="portfolio-header">
 <div class="wrap sitebar">
 <a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/projects/" class="brand" aria-label="하윤택 포트폴리오 홈"><img src="icon.svg" width="32" height="32" alt="">하윤택</a>
 <nav id="chapters" aria-label="프로젝트 목차"><a href="#story">배경과 역할</a><a href="#demo">운영 체험</a><a href="#cost">회원 유입</a><a href="#event">보상 정책</a><a href="#result">성과</a><a href="#review">회고</a></nav>
 <div class="tools">
-<details id="projects"><summary>프로젝트 목록</summary><div><a class="hub-link" href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/projects/"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>포트폴리오 홈</a><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/"><i class="case-dot mark-0"></i>김캐디 · 전화 예약 자동화</a><a href="#top" aria-current="page"><i class="case-dot mark-1"></i>중고나라 · 카페–앱 연동</a><a href="https://joongna-pay-growth.yuntaek-ha.workers.dev/"><i class="case-dot mark-2"></i>중고나라 · 페이 결제 확대</a></div></details>
+<details id="projects"><summary>프로젝트 목록</summary><div><a class="hub-link" href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/projects/"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>포트폴리오 홈</a><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/"><i class="case-dot mark-0"></i>김캐디 · 전화 예약 자동화</a><a href="https://joongna-pay-growth.yuntaek-ha.workers.dev/"><i class="case-dot mark-2"></i>중고나라 · 페이 결제 확대</a><a href="#top" aria-current="page"><i class="case-dot mark-1"></i>중고나라 · 카페–앱 연동</a></div></details>
 <button type="button" id="present" class="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M5 5v11h14V5M12 16v5m-4 0 4-3 4 3M8 12l3-3 2 2 3-3"/></svg>발표 모드</button>
 <button type="button" id="menu" aria-controls="chapters" aria-expanded="false">목차</button>
 </div></div><div id="read"></div></header>
@@ -103,19 +103,19 @@
 <div class="tint"><section class="wrap split" id="review"><div><small>회고</small><h2>다시 운영한다면<br>무엇을 함께 볼까요?</h2></div><div>
 <h3>시스템화 전에는 사람이 하는 일을 기록합니다</h3><p>신청서를 받아 직접 회원 ID를 찾고 중복을 검수해 보니, 신청이 늘어날 때마다 어떤 업무가 반복되는지 개발팀에 구체적으로 설명할 수 있었습니다.</p>
 <h3>등록 수와 함께 거래가 이어진 비율을 봅니다</h3><p>등록에만 보상을 걸면 포인트를 받기 위한 등록도 늘어날 수 있습니다. 다시 설계한다면 같은 기간에 올라온 상품 중 채팅이 시작된 비율과 판매까지 이어진 비율도 함께 보겠습니다.</p></div></section></div>
-<section id="next"><div class="wrap"><small>다음 프로젝트 &nbsp; / &nbsp; 중고나라페이</small><h2>크롤링 상품의 앱 거래는<br>왜 0건이었을까요?</h2><p>카페와 앱을 양방향으로 연동한 상품은 채팅에 문제가 없었습니다. 카페 판매글을 자동으로 수집해 앱에 보여 준 <b>크롤링 상품</b>은 달랐습니다. 구매자가 앱에서 채팅을 보내도 판매자가 알아차리지 못해, 자동 댓글 도입 전에는 이 경로에서 앱 거래가 한 건도 없었습니다.</p><a class="btn" href="https://joongna-pay-growth.yuntaek-ha.workers.dev/">중고나라페이 프로젝트 보기</a></div></section></main>
+<section id="next"><div class="wrap"><small>후속 프로젝트 &nbsp; / &nbsp; 2023년 중고나라페이</small><h2>크롤링 상품의 앱 거래는<br>왜 0건이었을까요?</h2><p>카페와 앱을 양방향으로 연동한 상품은 채팅에 문제가 없었습니다. 카페 판매글을 자동으로 수집해 앱에 보여 준 <b>크롤링 상품</b>은 달랐습니다. 구매자가 앱에서 채팅을 보내도 판매자가 알아차리지 못해, 자동 댓글 도입 전에는 이 경로에서 앱 거래가 한 건도 없었습니다.</p><a class="btn" href="https://joongna-pay-growth.yuntaek-ha.workers.dev/">중고나라페이 프로젝트 보기</a></div></section></main>
 <footer class="portfolio-end" aria-label="전체 프로젝트">
 <div class="wrap"><div class="end-title"><h2>하윤택의 프로젝트</h2><div class="end-links"><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/projects/"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>포트폴리오 홈</a><a href="#top">맨 위로</a></div></div>
 <div class="end-cases"><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/" class="case-card mark-0">
 <span class="case-company"><i class="case-dot"></i>김캐디 · 2025</span>
 <strong>전화 예약 자동화</strong><span class="case-result">연 환산 약 1.76억 원 절감</span>
+<span class="case-go">프로젝트 보기</span></a><a href="https://joongna-pay-growth.yuntaek-ha.workers.dev/" class="case-card mark-2">
+<span class="case-company"><i class="case-dot"></i>중고나라 · 2023</span>
+<strong>페이 결제 확대</strong><span class="case-result">연간 결제액 전년 대비 2.4배</span>
 <span class="case-go">프로젝트 보기</span></a><a href="#top" aria-current="page" class="case-card mark-1">
 <span class="case-company"><i class="case-dot"></i>중고나라 · 2022</span>
 <strong>카페–앱 연동</strong><span class="case-result">연동 회원 일평균 상품 등록 약 89% 증가</span>
-<span class="case-go">현재 프로젝트 · 맨 위로</span></a><a href="https://joongna-pay-growth.yuntaek-ha.workers.dev/" class="case-card mark-2">
-<span class="case-company"><i class="case-dot"></i>중고나라 · 2023</span>
-<strong>페이 결제 확대</strong><span class="case-result">연간 결제액 전년 대비 2.4배</span>
-<span class="case-go">프로젝트 보기</span></a></div></div></footer>
+<span class="case-go">현재 프로젝트 · 맨 위로</span></a></div></div></footer>
 
 <dialog id="slides" aria-labelledby="headline">
 <div class="row toolbar"><span id="counter"></span><div class="tools"><button id="list" aria-expanded="false" aria-controls="toc">목차</button><button id="full">전체 화면</button><button id="close" aria-label="발표 닫기">닫기</button></div></div>
