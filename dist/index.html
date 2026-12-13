@@ -3,42 +3,104 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>중고나라 카페–앱 연동 프로젝트 | 하윤택</title>
 <meta name="description" content="카페 판매자를 앱으로 연결한 운영 개선 사례. 신청 절차 개선부터 연동 회원의 상품 등록 확대까지.">
-<meta property="og:title" content="중고나라 카페–앱 연동 | 하윤택의 운영 포트폴리오"><meta property="og:description" content="앱 회원 수 1.6배, 상품 등록 수 2배 성장에 기여한 과정과 신청 시뮬레이션">
+<link rel="canonical" href="https://joongna-cafe-app-integration.yuntaek-ha.workers.dev/"><meta property="og:url" content="https://joongna-cafe-app-integration.yuntaek-ha.workers.dev/"><meta property="og:type" content="website">
+<meta property="og:title" content="중고나라 카페–앱 연동 | 하윤택의 운영 포트폴리오"><meta property="og:description" content="카페 판매자의 연동 신청을 앱으로 옮기고, 연동 회원의 일평균 상품 등록이 약 5,500건에서 10,400건으로 늘기까지의 과정">
 <meta property="og:image" content="https://joongna-cafe-app-integration.yuntaek-ha.workers.dev/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<link rel="icon" href="icon.svg"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script></head>
 <body id="top">
 <header><div class="wrap row"><a class="brand" href="#top"><img src="icon.svg" width="32" alt="">하윤택</a>
-<nav><a href="#story">프로젝트 배경</a><a href="#demo">연동 체험</a><a href="#cost">비용 비교</a><a href="#result">성과 분석</a></nav>
-<details id="projects"><summary>프로젝트 목록</summary><div><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/">김캐디 · 전화 예약 자동화</a><a href="#top" aria-current="page">중고나라 · 카페–앱 연동</a><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/pay/">중고나라 · 페이 결제 확대</a></div></details></div></header>
+
+<nav aria-label="이 페이지에서 이동"><a href="#story">배경과 역할</a><a href="#demo">운영 체험</a><a href="#cost">회원 유입</a><a href="#event">보상 정책</a><a href="#result">성과와 회고</a></nav>
+<div class="tools"><button id="present" class="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M5 5v11h14V5M12 16v5m-4 0 4-3 4 3M8 12l3-3 2 2 3-3"/></svg>발표 모드</button><details id="projects"><summary>프로젝트 목록</summary><div><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/">김캐디 · 전화 예약 자동화</a><a href="#top" aria-current="page">중고나라 · 카페–앱 연동</a><a href="https://joongna-pay-growth.yuntaek-ha.workers.dev/">중고나라 · 페이 결제 확대</a></div></details></div></div><div id="read"></div></header>
 <main>
 <div class="intro"><div class="wrap hero">
-<div><small>중고나라 &nbsp; / &nbsp; 결제제휴사업팀</small>
+<div class="copy"><small>중고나라 &nbsp; / &nbsp; 결제제휴사업팀</small>
 <h1>카페 회원을 앱으로,<br><em>유입을 상품 등록으로</em></h1>
-<p>카페 판매자가 앱에서 직접 연동을 신청할 수 있도록 절차를 바꾸고, 연동 후에도 상품을 꾸준히 올리도록 보상 방식을 개선했습니다.</p>
-<div class="actions"><a class="btn" href="#demo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2l12 7-12 7z"/></svg>연동 체험하기</a><a class="btn light" href="#result">성과 보기</a></div></div>
+<p>카페 판매자의 회원 ID를 SQL로 찾아 개발팀에 넘기던 절차를 앱 직접 신청으로 바꿨습니다. 이후 상품 등록 보상을 개선하고 판매와 구매가 활발해지는지 살폈습니다.</p>
+<div class="actions"><a class="btn" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></svg>운영자 체험</a><button id="brief" class="btn light"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2l12 7-12 7z"/></svg>60초 요약</button><a class="text-link" href="#result">성과 보기</a></div>
+<div class="byline"><b>하윤택</b> &nbsp;·&nbsp; 2022.03 – 2022.12</div>
+<div class="work">신청 절차 개선 &nbsp; / &nbsp; SQL 분석 &nbsp; / &nbsp; 보상 정책 기획·운영</div>
+</div>
 <div class="visual" role="img" aria-label="카페에 올린 필름 카메라가 앱에도 표시되는 연동 예시">
 <div class="web"><div class="browser"><i></i><i></i><i></i></div><div class="post"><strong><span>☕︎</span> 중고나라 카페</strong><div class="listing"><img src="camera.svg" alt=""><div><b>필름 카메라</b><br>120,000원</div></div><div class="lines"></div></div></div>
-<div class="phone"><div class="pbar">9:41 <i></i> ▮▮▮</div><strong>중고나라 앱</strong><img src="camera.svg" alt=""><b>필름 카메라</b>120,000원<div class="lines"></div></div>
+<div class="phone"><div class="pbar">9:41 <i></i> ▮▮▮</div><strong>중고나라 앱</strong><img src="camera.svg" alt=""><b>필름 카메라</b><div class="lines"></div></div>
 <div class="connector"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"><path d="M10 7l2-2a5 5 0 017 7l-2 2m-3 3l-2 2a5 5 0 01-7-7l2-2M9 15l6-6"/></svg></div>
 <div class="badge"><i>✓</i> 상품 연동 완료</div></div>
 </div>
-<div class="wrap metrics"><div>앱 회원 수 <b>1.6배</b>전년 대비</div><div>앱 상품 등록 수 <b>2배</b>전년 대비</div><div>연동 회원의 일평균 상품 등록 <b>10,400건</b>개선 전 약 5,500건</div></div></div>
-<section id="story" class="wrap split"><div><small>프로젝트 배경</small><h2>카페 판매자가 앱에서도<br>활동하게 하려면?</h2><p>2022.03.15 – 2022.12.31</p></div><div><p>당시 중고나라 카페에는 약 1,900만 명의 회원이 있었습니다. 이미 거래에 익숙한 판매자가 앱에도 상품을 올린다면, 앱을 찾는 구매자가 고를 수 있는 상품도 늘어날 것으로 봤습니다.</p>
-<p>먼저 구글폼으로 신청을 받아 연동 수요와 처리 과정을 확인했습니다. 수기로 처리하면서 신청 절차와 운영 기준을 정리한 뒤, 개발팀과 함께 앱 안에 신청 기능을 만들었습니다.</p>
-<details class="role"><summary>하윤택의 역할과 협업 범위</summary><p>연동 방식과 보상 정책을 기획하고 신청 절차를 표준화했습니다. 개발팀과 함께 신청 기능을 구현한 뒤에는 회원 활동 데이터를 비교하고 상품 등록 이벤트를 개선했습니다.</p></details></div></section>
-<div class="tint"><section id="demo" class="wrap"><small>연동 체험</small><h2>같은 상품, 달라진 신청 과정</h2><p>카페에 필름 카메라를 올린 판매자가 되어 두 방식을 비교해 보세요.</p>
-<div class="tabs"><button data-mode="0" aria-pressed="false">기존 · 구글폼 신청</button><button data-mode="1" aria-pressed="true">개선 · 앱 직접 신청</button></div>
-<div class="sim"><div class="screen"><div class="row"><b id="device"></b><button id="reset">처음부터</button></div><div class="product"><img src="camera.svg" alt=""><div><b>필름 카메라</b><br>120,000원</div></div><div aria-live="polite"><h3 id="task"></h3><p id="hint"></p></div><button id="advance" class="btn"></button></div>
-<div class="process"><small id="progress"></small><ol id="steps"></ol><b>운영 담당자의 업무</b><p id="ops"></p></div></div>
-<aside>실제 업무 흐름을 바탕으로 화면과 단계를 재구성했습니다. 예시 계정과 상품만 사용하며 실제 신청은 이루어지지 않습니다.</aside></section></div>
-<section class="wrap split" id="cost"><div><small>회원 확보 비용</small><h2>광고비와 쿠폰 비용을<br>비교해 봤습니다</h2><p>외부 광고로 신규 회원 한 명을 확보하는 데 5,000원 이상이 들었습니다. 카페 회원에게는 대량 구매한 스타벅스 아메리카노 쿠폰을 제공해 1인당 약 4,000원으로 연동 참여를 유도했습니다.</p>
-<p>기존에 하루 평균 약 <strong>70명</strong>이던 신규 연동 회원은 가장 많았던 날 <strong>900명</strong>에 달했습니다.</p></div>
-<div class="calc"><label class="row" for="count">목표 회원 수 <output id="total"></output></label><input type="range" min="100" max="10000" step="100" value="1000" id="count"><div class="row"><aside>100명</aside><aside>10,000명</aside></div>
-<div class="row">외부 광고 · 5,000원 기준<b id="ad"></b></div><div class="row">연동 쿠폰 · 4,000원 기준<b id="reward"></b></div><div class="row diff">예상 비용 차이 <output id="gap" aria-live="polite"></output></div><aside>동일한 인원을 가정한 단순 비교입니다. 운영비와 개발비는 제외했으며 실제 절감액과는 차이가 있습니다.</aside></div></section>
-<div class="tint"><section id="result" class="wrap split"><div><small>성과 분석 &nbsp; / &nbsp; 회원 활동</small><h2>연동한 회원은 앱을<br>더 자주 이용했을까요?</h2><p>3개월간 두 집단의 페이 사용률, 상품 등록, 앱 접속, 상품 조회를 비교했습니다. 연동 회원의 주요 활동 지표가 미연동 회원보다 약 20% 높았습니다.</p><aside>두 집단의 활동 차이에는 연동 전부터 거래에 적극적이었던 회원의 특성도 영향을 줄 수 있습니다.</aside></div>
-<div class="chart"><h3>주요 활동 지표 비교</h3><div class="row">미연동 회원<b>100</b></div><div class="bar" style="width:83.33%"></div><div class="row">연동 회원<strong>약 120</strong></div><div class="bar green"></div><aside>미연동 회원을 100으로 놓고 전체적인 차이를 표현한 값입니다. 개별 지표별 증가율은 서로 다를 수 있습니다.</aside></div></section></div>
-<section class="wrap split"><div><small>성과 분석 &nbsp; / &nbsp; 상품 공급</small><h2>연동 회원이 하루에 올린<br>상품이 1만 건을 넘었습니다</h2><p>처음에는 상품을 등록하면 보상을 제공했지만 참여율이 낮았습니다. 정해진 등록 목표를 달성하면 보상을 받는 방식으로 바꾸자 일평균 등록 수가 약 4,900건 늘었습니다.</p><p>이후에도 판매와 구매를 독려하는 정책을 운영해 일평균 1만 건 이상을 유지했습니다.</p></div>
-<div class="chart"><h3>연동 회원의 일평균 상품 등록</h3><div class="row">기존 등록 보상<b>약 5,500건</b></div><div class="bar" style="width:52.88%"></div><div class="row">목표 달성형 이벤트<strong>10,400건</strong></div><div class="bar green"></div><p>2022년 10월 기준, 앱에 누적 등록된 상품의 <strong>약 60%</strong>를 연동 회원이 올렸습니다.</p></div></section>
-<section class="wrap summary"><h3>프로젝트가 기여한 앱 전체 성과</h3><p>2022년 앱 회원 수는 전년의 <strong>1.6배</strong>, 상품 등록 수는 <strong>2배</strong>로 성장했습니다. 연동 프로젝트는 기존 카페 판매자의 앱 참여를 늘려 이 성장에 기여했습니다.</p></section>
-<section id="next"><div class="wrap"><small>다음 프로젝트 &nbsp; / &nbsp; 중고나라페이</small><h2>상품은 늘었는데,<br>거래도 이어졌을까요?</h2><p>앱에서 구매자가 보낸 채팅을 카페 판매자가 놓치고 있었습니다.<br>결제 데이터를 따라가며 발견한 다음 과제였습니다.</p><a class="btn" style="margin-top:24px" href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/pay/">중고나라페이 프로젝트 보기</a></div></section>
-</main><footer class="wrap row"><a href="#top">하윤택 · 맨 위로</a><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/">김캐디 IVR 프로젝트 보기</a></footer></body></html>
+<div class="wrap metrics">
+<div><span>신규 연동 회원</span><b>일 최대 900명</b><span>기존 일평균 약 70명</span></div>
+<div><span>연동 회원의 일평균 상품 등록</span><b>약 89% 증가</b><span>약 5,500건에서 10,400건으로</span></div>
+<div><span>앱 누적 상품 중 연동 회원 등록 비중</span><b>약 60%</b><span>2022년 10월 기준</span></div>
+</div></div>
+<section id="story" class="wrap">
+<div class="split"><div><small>프로젝트 배경</small><h2>카페 판매자가 앱에서도<br>거래할 수 있다면?</h2></div>
+<div><p>당시 중고나라 카페에는 약 1,900만 명의 회원이 있었습니다. 카페 상품 중에서는 수기로 연동을 신청한 일부 판매자의 상품만 앱에 노출됐습니다. 더 많은 카페 판매자가 참여하면 앱 구매자가 고를 수 있는 상품도 늘어날 것으로 봤습니다.</p>
+<p>연동을 확대하려면 두 가지를 해결해야 했습니다. 신청이 늘 때마다 담당자가 명단을 정리해야 했고, 연동한 판매자가 앱에서 계속 상품을 올릴 이유도 필요했습니다.</p></div></div>
+<div class="route" aria-label="프로젝트에서 담당한 업무">
+<article><small>신청 수요 확인</small><h3>구글폼으로 먼저 접수</h3><p>사업자번호, 사업자명, 가게명을 받아 신청 수요를 확인하고 실제 처리에 필요한 항목을 정리했습니다.</p></article>
+<article><small>개발팀과 협업</small><h3>앱에서 직접 신청</h3><p>SQL로 회원 ID를 찾고 시트 수식으로 중복을 거르는 절차를 정리했습니다. 개발팀과 신청 기능을 만들어 수기 전달 단계를 없앴습니다.</p></article>
+<article><small>출시 이후 운영</small><h3>판매자의 다음 행동 확인</h3><p>쿠폰으로 참여를 유도하고, 상품 등록 보상 기준을 바꿨습니다. 판매와 구매가 활발해지는지도 살폈습니다.</p></article></div>
+</section>
+<div class="tint"><section class="wrap" id="demo">
+<small>운영 담당자 체험</small>
+<h2>신청 6건에서 중복을 빼면 몇 명이 남을까요?</h2>
+<p>구글폼 응답을 시트로 옮기고 회원 ID를 찾아 중복 신청을 걸러 보세요.</p>
+<div class="row bench"><div class="tabs" role="group" aria-label="연동 방식">
+<button data-mode="ops" aria-pressed="true">기존 · 운영자 수기 처리</button><button data-mode="app" aria-pressed="false">개선 · 앱 직접 신청</button>
+</div><button id="reset" class="plain">처음부터</button></div>
+<div id="sim" class="sim">
+<ol id="stages" aria-label="처리 순서"></ol>
+<div class="workbench">
+<div id="workspace" class="workspace"></div>
+<div class="instruction"><div id="narrative" aria-live="polite" aria-atomic="true"></div><div id="extras"></div>
+<div class="op-actions"><p id="notice" role="status"></p><button id="advance" class="btn"></button><button id="back" class="plain">이전 단계</button></div></div>
+</div></div>
+<aside>직접 담당했던 업무를 가상 신청 6건으로 재구성했습니다. 상호, ID, 연결 기준, SQL과 수식은 설명용 예시입니다. 실제 조회나 외부 전송은 없습니다.</aside>
+<div class="comparison"><h3>앱 도입으로 사라진 수기 업무</h3>
+<div><span>기존</span><b>구글폼 접수</b><i></i><b>시트 정리</b><i></i><b>SQL 추출</b><i></i><b>중복 검수</b><i></i><b>개발팀 전달</b></div>
+<div><span>개선</span><b>판매자가 앱에서 직접 신청</b><p>운영자가 따로 명단을 만들어 개발팀에 전달하는 절차가 사라졌습니다.</p></div></div>
+</section></div>
+<section id="cost" class="wrap split"><div><small>회원 유입 전략</small><h2>카페 회원의 앱 참여를<br>커피 쿠폰으로 유도했습니다</h2>
+<p>외부 광고로 신규 회원 한 명을 확보하는 데 5,000원 이상이 들었습니다. 카페 회원에게는 대량 구매한 스타벅스 아메리카노 쿠폰을 제공해 1인당 약 4,000원으로 연동 참여를 유도했습니다.</p>
+<p>기존에는 하루 평균 약 <strong>70명</strong>이 새로 연동했습니다. 참여가 가장 많았던 날에는 <strong>900명</strong>이 연동했습니다.</p>
+</div>
+<div class="calc"><div class="row"><h3>유입 비용 비교</h3><button id="restore" class="plain">초기화</button></div>
+<div class="tabs" role="group" aria-label="비용 비교 기준"><button data-calc="people" aria-pressed="true">같은 인원</button><button data-calc="budget" aria-pressed="false">같은 예산</button></div>
+<div class="row field"><label for="goal" id="goalName">목표 인원</label><div class="entry"><input type="number" id="goal" min="1" max="10000" value="1000" inputmode="numeric"><span id="unit">명</span></div></div>
+<input type="range" id="slider" min="1" max="10000" step="1" value="1000" aria-labelledby="goalName">
+<div class="pair"><label for="ad">광고 유입 단가<div class="entry"><input id="ad" type="number" min="1" max="1000000" value="5000" inputmode="numeric">원</div></label><label for="gift">연동 보상 단가<div class="entry"><input id="gift" type="number" min="1" max="1000000" value="4000" inputmode="numeric">원</div></label></div>
+<div id="estimate" aria-live="polite"></div>
+<aside>신규 가입과 기존 회원의 연동은 서로 다른 행동입니다. 예산 검토용 단순 비교로, 운영비와 개발비는 제외했습니다.</aside></div></section>
+<div class="tint"><section id="event" class="wrap">
+<small>상품 등록 이벤트 개선</small><h2>포인트만 노린 등록을 줄이기 위해<br>보상 기준을 바꿨습니다</h2>
+<p class="lead">앱에 상품을 늘리기 위해 처음에는 판매자가 상품을 등록할 때마다 포인트를 지급했습니다. 사전 신청 없이 일괄 지급하는 방식은 기대만큼 참여를 끌어내지 못했고, 보상을 노린 등록도 발생했습니다.</p>
+<div class="policy">
+<div><small>초기 방식</small><h3>상품을 올릴 때마다 지급</h3><div class="amount"><b>500</b> 포인트 고정</div>
+<ul><li>사전 신청 없이 등록한 회원도 지급 대상</li><li>상품 한 건당 네이버페이 500포인트 지급</li></ul></div>
+<div><small>개선 방식</small><h3>참여를 신청하고 목표를 달성하면 지급</h3>
+<div class="tiers" aria-label="100, 300, 600포인트 단계별 보상"><b>100</b><b>300</b><b>600</b><span>포인트</span></div>
+<ul><li>이벤트를 신청한 판매자만 참여</li><li>이미지 등록 조건과 제목의 최소 글자 수 적용</li><li>등록 목표에 따라 네이버페이 포인트 차등 지급</li></ul></div>
+</div>
+<div class="trade"><div><small>후속 이벤트</small><h3>등록 다음에는 실제 거래를 유도했습니다</h3><p>앱에 올라온 상품이 팔려야 판매자가 다시 찾아올 이유가 생깁니다. 이후에는 판매하거나 구매한 회원에게도 보상을 제공했습니다.</p></div><div><span>판매·구매 시 네이버페이 보상</span><b>5,000원</b></div></div>
+</section></div>
+<section id="result" class="wrap">
+<div class="split"><div><small>프로젝트 성과</small><h2>연동 회원이 올린 상품이<br>하루 1만 건을 넘었습니다</h2><p>등록 보상을 바꾼 이후 연동 회원의 일평균 상품 등록이 약 4,900건 늘었습니다. 이어서 판매·구매 활성화 정책을 운영하는 동안에도 일평균 1만 건 이상을 유지했습니다.</p>
+<aside>연동 회원 전체의 등록 건수입니다. 연동 회원 수 변화도 영향을 줄 수 있어 회원 한 명당 등록 증가율과는 구분했습니다.</aside></div>
+<div class="chart"><h3>연동 회원의 일평균 상품 등록</h3><div class="row">건당 고정 보상<b>약 5,500건</b></div><div class="bar"></div><div class="row">목표 달성형 보상<strong>10,400건</strong></div><div class="bar green"></div>
+<p>2022년 10월 기준 앱 누적 등록 상품의 <strong>약 60%</strong>를 연동 회원이 올렸습니다.</p></div></div>
+<div class="activity split"><div><small>회원 행동 분석</small><h2>앱에서 실제로<br>사고팔았을까요?</h2><p>연동 회원이 유입되기 전까지의 전체 기간을 기준으로 앱 회원의 활동을 집계했습니다. 유입 이후 특히 <strong>판매와 구매가 활발해진 점</strong>에 주목했습니다.</p><p>카페에서 이미 거래에 익숙했던 회원의 특성이 영향을 줬을 가능성도 있습니다.</p></div>
+<div><h3>활동을 확인한 다섯 가지 지표</h3><dl class="signals"><div><dt>로그인</dt><dd>회원이 실제로 앱에 접속했는가</dd></div><div><dt>상품 등록</dt><dd>판매할 상품을 올렸는가</dd></div><div><dt>채팅 수</dt><dd>거래를 위한 대화가 오갔는가</dd></div><div><dt>판매·구매</dt><dd>실제로 물건을 사고팔았는가</dd></div><div><dt>이벤트 참여</dt><dd>운영한 행사에 반응했는가</dd></div></dl></div></div>
+<div class="company"><div><small>2022년 서비스 전체 성과</small><h3>앱 성장에 기여한 연동 프로젝트</h3><p>카페 판매자의 참여를 늘려 앱의 회원과 상품 기반을 넓혔습니다.</p></div><div><b>1.6배</b>앱 회원 수</div><div><b>2배</b>앱 상품 등록 수</div><aside>전년 대비 앱 전체 수치</aside></div>
+</section>
+<div class="tint"><section class="wrap split" id="review"><div><small>회고</small><h2>다시 운영한다면<br>무엇을 함께 볼까요?</h2></div><div>
+<h3>시스템화 전에는 사람이 하는 일을 기록합니다</h3><p>신청서를 받아 직접 회원 ID를 찾고 중복을 검수해 보니, 신청이 늘어날 때마다 어떤 업무가 반복되는지 개발팀에 구체적으로 설명할 수 있었습니다.</p>
+<h3>등록 수와 함께 거래가 이어진 비율을 봅니다</h3><p>등록에만 보상을 걸면 포인트를 받기 위한 등록도 늘어날 수 있습니다. 다시 설계한다면 같은 기간에 올라온 상품 중 채팅이 시작된 비율과 판매까지 이어진 비율도 함께 보겠습니다.</p></div></section></div>
+<section id="next"><div class="wrap"><small>다음 프로젝트 &nbsp; / &nbsp; 중고나라페이</small><h2>상품은 늘었는데,<br>왜 채팅에 답이 없었을까요?</h2><p>앱에 올라온 카페 상품에 구매자가 말을 걸어도 판매자는 채팅을 놓치곤 했습니다. 결제 데이터를 따라가며 발견한 다음 과제였습니다.</p><a class="btn" href="https://joongna-pay-growth.yuntaek-ha.workers.dev/">중고나라페이 프로젝트 보기</a></div></section></main>
+<footer class="wrap row"><a href="#top">하윤택 · 맨 위로</a><a href="https://operation-automation-project-ivr.yuntaek-ha.workers.dev/">김캐디 IVR 프로젝트 보기</a></footer>
+<dialog id="slides" aria-labelledby="headline">
+<div class="row toolbar"><span id="counter"></span><div class="tools"><button id="list" aria-expanded="false" aria-controls="toc">목차</button><button id="full">전체 화면</button><button id="close" aria-label="발표 닫기">닫기</button></div></div>
+<progress id="elapsed" max="100" value="0" aria-label="발표 진행률"></progress>
+<div id="slideBody"><small id="topic"></small><h2 id="headline"></h2><p id="explain"></p><div id="fact"></div></div>
+<div id="toc" hidden></div>
+<div class="row bottom"><a id="jump" href="#demo">본문 보기</a><div class="tools"><button id="pause">일시정지</button><button id="prev">이전</button><button class="btn" id="forward">다음</button></div></div>
+</dialog></body></html>
