@@ -322,6 +322,27 @@ scrollProgress()
 })()
 
 // Keep shared links aligned while web fonts and interactive panels settle.
+document.addEventListener('toggle',scrollProgress,true)
+
+// Shared links may point to a closed section, a nested control or a heading.
+;(() => {
+  function reveal(hash) {
+    if (!hash || hash === '#') return
+    let node
+    try { node = document.getElementById(decodeURIComponent(hash.slice(1))) } catch { return }
+    if (!node?.closest('main')) return
+    for (let parent = node; parent; parent = parent.parentElement) {
+      if (parent.matches('details')) parent.open = true
+    }
+  }
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return
+    const link = event.target.closest('a[href^="#"]')
+    if (link) reveal(link.hash)
+  })
+  window.addEventListener('hashchange', () => reveal(location.hash))
+  reveal(location.hash)
+})()
 if (location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
   const target = document.getElementById(location.hash.slice(1))
   if (target) {
