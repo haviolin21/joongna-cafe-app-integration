@@ -247,3 +247,47 @@ dl.contribution dd strong{color:var(--ink);font-weight:680}
  dl.contribution dt span{margin-bottom:4px}
  dl.contribution dd{line-height:1.6}
 }
+
+/* Start with the six simulated requests. The comparison comes after the workbench. */
+#demo{padding-top:32px}
+#demo h2{margin:8px 0 0;text-wrap:balance}
+#demo .bench{margin:18px 0 10px}
+#demo .op-actions button{min-height:44px}
+#demo .comparison{margin-top:28px}
+@media(max-width:760px){
+ #demo{padding-top:16px}
+ #demo h2{font-size:clamp(1.23rem,5.6vw,1.62rem)}
+ #demo .bench{margin:12px 0 8px}
+ #demo .bench .tabs button{min-height:42px}
+ #demo #stages li{padding:6px 0;gap:3px}
+ #demo .workbench{gap:10px;padding:12px}
+ #demo .intake #narrative h3{font-size:1.08rem;margin-bottom:4px}
+ #demo .intake #narrative p{font-size:.92rem;line-height:1.45}
+ #demo .intake .sheet-head{padding:8px 10px}
+ #demo .intake .formRows>div{padding:5px 8px;min-height:31px}
+ #demo .op-actions #advance:has(+[hidden]){grid-column:1/-1}
+}
+@media(max-width:380px){
+ #demo .bench{display:flex;flex-wrap:nowrap}
+ #demo .bench .tabs{width:auto}
+ #demo .bench .tabs button{padding-inline:4px;font-size:.79rem}
+ #demo .bench .plain{font-size:.8rem;min-height:42px}
+ #demo .workbench{padding:10px}
+}
+@media(max-width:760px) and (max-height:665px){
+ #demo .intake #narrative h3{display:none}
+ #demo .intake .formRows>div{min-height:27px;padding-block:3px}
+}
+@media(min-width:761px) and (max-height:820px){
+ #demo{padding-top:18px}
+ #demo h2{font-size:1.8rem}
+ #demo .bench{margin:12px 0 8px}
+ #demo .intake .workbench{padding-block:18px}
+ #demo .intake .formRows>div{padding-block:6px;min-height:38px}
+}
+@media(max-width:760px) and (max-height:665px){
+ #demo .intake .sheet-head{padding:6px 8px}
+ #demo .intake .workbench{gap:6px}
+ #demo .intake #narrative p{font-size:.88rem}
+ #demo #stages li{padding-block:4px}
+}
