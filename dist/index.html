@@ -6,7 +6,7 @@
 <meta name="description" content="카페 판매자를 앱으로 연결한 운영 개선 사례. 신청 절차 개선부터 연동 회원의 상품 등록 확대까지.">
 <meta property="og:title" content="중고나라 카페–앱 연동 | 하윤택의 운영 포트폴리오"><meta property="og:description" content="앱 직접 신청으로 수기 검수를 없애고, 상품 등록 보상을 고정형에서 목표 달성형으로 바꾼 과정과 성과">
 <meta property="og:image" content="https://joongna-cafe-app-integration.yuntaek-ha.workers.dev/share.png?v=portfolio1"><meta property="og:image:alt" content="중고나라  /  카페–앱 연동 · 일평균 상품 등록 약 89% 증가"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg?v=portfolio1"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=cases4"><link rel="stylesheet" href="portfolio.css?v=role8"><script defer src="app.js?v=role8"></script></head>
+<link rel="icon" href="icon.svg?v=portfolio1"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=cases4"><link rel="stylesheet" href="portfolio.css?v=role8"><script defer src="app.js?v=review10"></script></head>
 <body id="top" data-case="cafe">
 <header class="portfolio-header">
 <div class="wrap sitebar">
@@ -27,7 +27,7 @@
 <div class="work"><a class="role-link" href="#contribution">본인 기여와 협업 범위 보기</a></div>
 </div>
 <div class="visual" role="img" aria-label="카페에 올린 필름 카메라가 앱에도 표시되는 연동 예시">
-<div class="web"><div class="browser"><i></i><i></i><i></i></div><div class="post"><strong><span>☕︎</span> 중고나라 카페</strong><div class="listing"><img src="camera.svg" alt=""><div><b>필름 카메라</b><br>120,000원</div></div><div class="lines"></div></div></div>
+<div class="web"><div class="browser"><i></i><i></i><i></i></div><div class="post"><strong><span>☕︎</span> 중고나라 카페</strong><div class="listing"><img src="camera.svg" alt=""><div><b>필름 카메라</b><br>연동 예시</div></div><div class="lines"></div></div></div>
 <div class="phone"><div class="pbar">9:41 <i></i> ▮▮▮</div><strong>중고나라 앱</strong><img src="camera.svg" alt=""><b>필름 카메라</b><div class="lines"></div></div>
 <div class="connector"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"><path d="M10 7l2-2a5 5 0 017 7l-2 2m-3 3l-2 2a5 5 0 01-7-7l2-2M9 15l6-6"/></svg></div>
 <div class="badge"><i>✓</i> 상품 연동 완료</div></div>
@@ -48,9 +48,9 @@
 </dl>
 </section>
 <div class="tint"><section class="wrap" id="demo">
-<small>운영 담당자 체험</small>
-<h2>신청 6건에서 중복을 빼면 몇 명이 남을까요?</h2>
-<p>구글폼 응답을 시트로 옮기고 회원 ID를 찾아 중복 신청을 걸러 보세요.</p>
+<small>신청 절차 비교 &nbsp; / &nbsp; 가상 신청 6건</small>
+<h2>신청이 늘 때마다 어떤 일을 반복했을까요?</h2>
+<p>구글폼으로 신청을 받을 때마다 회원을 조회하고 중복을 걸러 개발팀에 명단을 보냈습니다. 앱에서 직접 신청하면 어떤 단계가 사라지는지 비교해 보세요.</p>
 <div class="comparison"><h3>연동 신청 처리 전후</h3>
 <div><span>기존</span><b>구글폼 접수</b><i></i><b>시트 정리</b><i></i><b>회원 ID 조회</b><i></i><b>중복 검수</b><i></i><b>개발팀 전달</b></div>
 <div><span>개선</span><b>판매자가 앱에서 직접 신청</b><p>운영자가 따로 명단을 만들어 개발팀에 전달하는 절차가 사라졌습니다.</p></div></div>
@@ -64,7 +64,7 @@
 <div class="instruction"><div id="narrative" aria-live="polite" aria-atomic="true"></div><div id="extras"></div>
 <div class="op-actions"><p id="notice" role="status"></p><button id="advance" class="btn"></button><button id="back" class="plain">이전 단계</button></div></div>
 </div></div>
-<aside>직접 담당했던 업무를 가상 신청 6건으로 재구성했습니다. 상호, ID, 연결 기준, SQL과 수식은 설명용 예시입니다. 실제 조회나 외부 전송은 없습니다.</aside>
+<aside>신청 절차를 보여 주기 위해 만든 가상의 상호와 회원 ID입니다. 실제 회원 정보를 조회하거나 전송하지 않습니다.</aside>
 
 </section></div>
 <section id="cost" class="wrap split"><div><small>회원 유입 전략</small><h2>카페 회원의 앱 참여를<br>커피 쿠폰으로 유도했습니다</h2>
@@ -73,15 +73,8 @@
 <small>커피 쿠폰 행사</small>
 <h3>하루 최대 900명이 새로 연동했습니다</h3>
 <p>행사 전 하루 평균 신규 연동 회원은 약 70명이었습니다. 900명은 행사 기간에 참여가 가장 많았던 하루의 기록입니다.</p>
-<details id="budget"><summary>연동 행사 예산 계산해 보기</summary>
+<details id="budget"><summary>쿠폰 비용은 어떤 기준으로 비교했을까요?</summary>
 <p>스타벅스 아메리카노 쿠폰을 대량 구매했습니다. 당시 외부 광고로 신규 회원을 확보하는 비용은 1인당 5,000원 이상이었습니다. 신규 가입과 계정 연동은 다른 행동이므로 단가 차이를 절감액으로 계산하지 않았습니다.</p>
-<div class="row"><span>가상 예산 · 1인 1매 기준</span><button id="restore" class="plain">초기화</button></div>
-<div class="tabs" role="group" aria-label="예산 계산 기준"><button data-calc="people" aria-pressed="true">목표 인원으로 계산</button><button data-calc="budget" aria-pressed="false">보유 예산으로 계산</button></div>
-<div class="row field"><label for="goal" id="goalName">목표 인원</label><div class="entry"><input type="number" id="goal" min="1" max="10000" value="1000" inputmode="numeric" aria-describedby="unit"><span id="unit">명</span></div></div>
-<input type="range" id="slider" min="1" max="10000" step="1" value="1000" aria-labelledby="goalName">
-<div class="row field"><label for="gift">쿠폰 한 장당 비용</label><div class="entry"><input id="gift" type="number" min="1" max="1000000" value="4000" inputmode="numeric" aria-describedby="currency"><span id="currency">원</span></div></div>
-<div id="estimate" role="status" aria-atomic="true"></div>
-<aside>쿠폰 구매비만 계산합니다. 예산으로 구한 인원은 쿠폰을 지급할 수 있는 최대 인원이며 실제 참여 인원은 달라질 수 있습니다.</aside>
 </details></div></section>
 <div class="tint"><section id="event" class="wrap">
 <small>상품 등록 이벤트 개선</small><h2>등록 건수가 늘면<br>살 만한 상품도 늘어날까요?</h2>

@@ -1,7 +1,6 @@
 'use strict'
 const $ = id => document.getElementById(id)
 const all = selector => [...document.querySelectorAll(selector)]
-const money = n => n.toLocaleString('ko-KR')+'원'
 const pressed = (selector, key, value) => all(selector).forEach(el=>el.setAttribute('aria-pressed',el.dataset[key]===value))
 
 document.addEventListener('click',e=>{if(!e.target.closest('#projects summary')) $('projects').open=false})
@@ -31,16 +30,10 @@ const matches=requests.map(row=>({...row,id:members.get(row.reg)}))
 const repeated=matches.filter((row,i)=>matches.findIndex(entry=>entry.id===row.id)<i).map(r=>r.no)
 const uniqueRows=matches.filter(row=>!repeated.includes(row.no))
 const isRepeat=row=>repeated.includes(row.no)
-const sqlExample=`SELECT r.seq, r.store_name, m.user_id
-FROM demo_requests AS r
-JOIN demo_members AS m
-  ON r.biz_no = m.biz_no
-ORDER BY r.seq`
-const formula='=IF(COUNTIF($E$2:E2,E2)>1,"중복","유지")'
 const ops=[
   ['폼 접수','신청 정보를 모읍니다','사업자번호, 사업자명, 가게명이 담긴 응답 6건을 시트에 모아 보세요.','시트로 정리하기'],
-  ['시트 정리','어떤 회원의 신청일까요?','신청 정보에 맞는 앱 회원 ID를 SQL로 조회하세요. 체험에서는 가상 사업자번호로 두 표를 연결합니다.','SQL로 ID 조회'],
-  ['ID 조회','같은 ID로 두 번 신청한 회원을 찾으세요','처음 접수된 행은 남기고, 이후에 반복된 행만 선택하세요. 시트 수식으로 자동 표시할 수도 있습니다.','선택한 행 검수'],
+  ['시트 정리','어떤 회원의 신청일까요?','운영자는 신청할 때 적은 가게 정보로 앱 회원 ID를 찾아야 했습니다. 각 신청에 해당하는 ID를 확인해 보세요.','회원 ID 확인'],
+  ['ID 조회','같은 ID로 두 번 신청한 회원을 찾으세요','처음 접수된 행은 남기고, 이후에 반복된 행만 선택하세요. 중복된 행을 자동으로 표시해 볼 수도 있습니다.','선택한 행 검수'],
   ['중복 검수','중복을 제외한 명단을 확인하세요','같은 회원의 두 번째 신청을 제외했습니다. 고유 ID만 남은 명단을 개발팀에 전달해 보세요.','개발팀에 모의 전달'],
   ['명단 전달','4명의 ID를 전달했습니다','기존에는 신청이 늘 때마다 이 과정을 반복했습니다. 앱에서 직접 신청할 때는 어떻게 달라졌을까요?','개선 방식 체험']
 ]
@@ -68,7 +61,7 @@ function sheet(){
     const cb=check?'<label class="mark"><input type="checkbox" data-row="'+r.no+'" aria-label="'+r.no+'번 '+r.shop+' 중복 제외" '+(chosen?'checked':'')+'></label>':stage===3?'<span class="valid">유지</span>':''
     return '<tr '+(check&&chosen?'class="marked"':'')+'><td>'+r.no+'</td><td>'+r.shop+'<span class="mobileReg">'+r.reg+'</span></td><td class="business">'+r.business+'</td><td class="registration">'+r.reg+'</td><td><code>'+(stage===1?'—':r.id)+'</code></td>'+(stage>=2?'<td>'+cb+'</td>':'')+'</tr>'
   }).join('')
-  return tableTitle(['','연동 신청 시트','회원 ID 조회 결과','개발팀 전달 명단'][stage],stage===3?'고유 회원 4명':'신청 6건')+
+  return tableTitle(['','연동 신청 시트','회원 ID 조회 결과','개발팀 전달 명단'][stage],stage===3?'가상 회원 4명':'가상 신청 6건')+
     '<table><thead><tr><th>순번</th><th>가게명</th><th class="business">사업자명</th><th class="registration">사업자번호</th><th>회원 ID</th>'+(stage>=2?'<th>'+(check?'제외':'검수')+'</th>':'')+'</tr></thead><tbody>'+tr+'</tbody></table>'+
     (check?'<div class="subtotal" id="selection"></div>':stage===3?'<div class="subtotal">중복 제외 &nbsp; 4번 필름상점 · 6번 러닝마켓</div>':'')
 }
@@ -78,18 +71,18 @@ function appPanel(){
       '<span class="shopLogo">필</span><h3>필름상점</h3><p>내 판매 상품</p><b>카페 상품 연동</b>',
       '<small>가게 정보 확인</small><h3>필름상점</h3><p>사업자명 &nbsp; 필름상사</p><p>사업자번호 &nbsp; DEMO-01</p>',
       '<div class="seal" aria-hidden="true">✓</div><h3>연동 신청 접수 완료</h3><p>필름상점 · 앱에서 신청</p>',
-      '<img src="camera.svg" alt="필름 카메라 예시"><h3>필름 카메라</h3><p>필름상점 · 120,000원</p>'
+      '<img src="camera.svg" alt="필름 카메라 예시"><h3>필름 카메라</h3><p>필름상점 · 연동 예시</p>'
     ][stage]+'</div></div>'
 }
 const isCheck=()=>mode==='ops'&&stage===2
 function updateSelection(){
   if(!isCheck())return
   $('selection').textContent='제외 선택 '+marks.size+'건  ·  남은 신청 '+(requests.length-marks.size)+'건'
-  $('notice').textContent=autoMark?'수식이 같은 ID의 두 번째 신청을 표시했습니다.':''
-  $('advance').textContent=marks.size?'선택한 행 검수':'수식으로 중복 찾기'
-  $('applyFormula').hidden=!marks.size
+  $('notice').textContent=autoMark?'같은 ID로 다시 신청한 행을 표시했습니다.':''
+  $('advance').textContent=marks.size?'선택한 행 검수':'중복 행 자동 선택'
+  $('markDuplicates').hidden=!marks.size||autoMark
 }
-function applyFormula(){
+function markDuplicates(){
   marks=new Set(repeated);autoMark=true
   all('[data-row]').forEach(cb=>{
     cb.checked=marks.has(+cb.dataset.row)
@@ -108,14 +101,9 @@ function renderSim(){
   $('workspace').innerHTML=operator?sheet():appPanel()
   $('notice').textContent=''
   $('extras').replaceChildren()
-  if(operator&&stage===1){
-    $('extras').innerHTML='<details class="codeBox"><summary>예시 SQL 보기</summary><pre></pre></details>'
-    $('extras').querySelector('pre').textContent=sqlExample
-  }
   if(isCheck()){
-    $('extras').innerHTML='<details class="codeBox"><summary>중복 검수 수식 보기</summary><pre></pre><p>예시 시트의 E열은 회원 ID입니다. 현재 행까지 같은 ID가 두 번 이상 나오면 중복으로 표시합니다.</p></details><button id="applyFormula" class="plain">수식으로 다시 선택</button>'
-    $('extras').querySelector('pre').textContent=formula
-    $('applyFormula').onclick=applyFormula
+    $('extras').innerHTML='<button id="markDuplicates" class="plain">중복 행 자동 선택</button>'
+    $('markDuplicates').onclick=markDuplicates
   }
   $('advance').textContent=cta
   $('back').hidden=stage===0
@@ -138,7 +126,7 @@ $('workspace').addEventListener('change',e=>{
 })
 $('advance').onclick=()=>{
   if(isCheck()){
-    if(!marks.size){applyFormula();return}
+    if(!marks.size){markDuplicates();return}
     if([...marks].some(i=>!repeated.includes(i))){
       $('notice').textContent='첫 신청이 선택됐습니다. 같은 ID 중 순번이 더 큰 행만 제외하세요.';return
     }
@@ -154,44 +142,6 @@ $('back').onclick=()=>go(mode,Math.max(0,stage-1))
 $('reset').onclick=()=>go(mode)
 all('[data-mode]').forEach(b=>b.onclick=()=>go(b.dataset.mode))
 renderSim()
-
-let calcMode='people'
-const goals={people:1000,budget:500}
-function calc(){
-  const people=calcMode==='people'
-  const n=$('goal').valueAsNumber,g=$('gift').valueAsNumber
-  const estimate=$('estimate')
-  if(!Number.isInteger(n)||n<1||n>10000){
-    estimate.textContent=people?'목표 인원을 1~10,000명으로 입력하세요.':'예산을 1~10,000만 원으로 입력하세요.'
-    return
-  }
-  goals[calcMode]=n
-  $('slider').value=n
-  $('slider').setAttribute('aria-valuetext',n.toLocaleString('ko-KR')+$('unit').textContent)
-  if(!Number.isInteger(g)||g<1||g>1000000){
-    estimate.textContent='쿠폰 비용을 1~1,000,000원 사이의 정수로 입력하세요.'
-    return
-  }
-  const seats=people?n:Math.floor(n*10000/g)
-  const cost=seats*g
-  const number=seats.toLocaleString('ko-KR')
-  const headline=people?'필요 예산<b>'+money(cost)+'</b>':'최대 지급 인원<b>'+number+'명</b>'
-  const detail=people?number+'명 × '+money(g):'쿠폰 구매비 '+money(cost)+' · 잔액 '+money(n*10000-cost)
-  estimate.innerHTML='<div class="diff">'+headline+'</div><div class="row">'+detail+'</div>'
-}
-function setCalc(m){
-  calcMode=m
-  pressed('[data-calc]','calc',m)
-  $('goal').value=goals[m]
-  $('goalName').textContent=m==='people'?'목표 인원':'보유 예산'
-  $('unit').textContent=m==='people'?'명':'만 원'
-  calc()
-}
-$('slider').oninput=()=>{$('goal').value=$('slider').value;calc()}
-for(const id of ['goal','gift'])$(id).oninput=calc
-all('[data-calc]').forEach(b=>b.onclick=()=>setCalc(b.dataset.calc))
-$('restore').onclick=()=>{goals.people=1000;goals.budget=500;$('gift').value=4000;setCalc('people')}
-calc()
 
 const deck=[
   ['story','프로젝트 배경','카페 판매자가 앱에서도 거래하려면?','회원 약 1,900만 명이 있는 카페에서 일부 판매자만 수기로 연동을 신청해 앱에 상품을 노출했습니다. 저는 신청 절차를 정리하고, 연동 뒤에도 상품을 계속 올릴 수 있도록 보상 기준을 설계했습니다.','2022년 3월 – 12월','중고나라 결제제휴사업팀 · 하윤택'],
